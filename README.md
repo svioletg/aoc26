@@ -32,7 +32,7 @@ whether the part 1 or part 2 solution will be run against said input.
 
 | Day # | Python | Rust | Haskell |
 | :-:   | :-:    | :-:  | :-:     |
-| 1     | ✓✓     |      |         |
+| 1     | ✓✓     |      | ✓✓      |
 | 2     | ✓✓     |      |         |
 | 3     |        |      |         |
 | 4     |        |      |         |
