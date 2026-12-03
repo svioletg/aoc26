@@ -28,12 +28,12 @@ whether the part 1 or part 2 solution will be run against said input.
 
 ## Progress
 
-> ✓ for part 1 completed, ✓✓ for part 2 completed
+> ⭐ for part 1 completed, ⭐⭐ for part 2 completed
 
 | Day # | Python | Rust | Haskell |
 | :-:   | :-:    | :-:  | :-:     |
-| 1     | ✓✓     |      | ✓✓      |
-| 2     | ✓✓     |      |         |
+| 1     | ⭐⭐   |      | ⭐⭐    |
+| 2     | ⭐⭐   |      |         |
 | 3     |        |      |         |
 | 4     |        |      |         |
 | 5     |        |      |         |
