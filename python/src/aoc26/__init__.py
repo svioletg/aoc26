@@ -11,8 +11,8 @@ SAMPLE_DIR: Path = TOP_DIR / 'samples'
 class MainFunc(Protocol):
     def __call__(self, argv: Iterable[str] | None = None) -> int: ...
 
-def get_input(name: str) -> str:
-    fp: Path = (INPUT_DIR / name).with_suffix('.txt')
+def get_input(name: str, *, sample: bool = False) -> str:
+    fp: Path = ((SAMPLE_DIR if sample else INPUT_DIR) / name).with_suffix('.txt')
 
     if not fp.is_file():
         raise FileNotFoundError(fp)
