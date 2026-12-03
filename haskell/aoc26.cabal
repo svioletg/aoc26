@@ -1,0 +1,49 @@
+cabal-version: 3.0
+name: aoc26
+version: 0.1.0.0
+synopsis: Violet's Advent of Code 2026 solutions.
+license: MIT
+license-file: LICENSE
+author: Seth "Violet" Gibbs
+maintainer: 16344364+svioletg@users.noreply.github.com
+category: Data
+build-type: Simple
+extra-doc-files:
+    CHANGELOG.md
+    README.md
+
+common extensions
+    default-language: GHC2024
+
+common ghc-options
+    ghc-options: -Wall -Widentities
+
+common rts-options
+    ghc-options: -rtsopts -threaded "-with-rtsopts=-N"
+
+common app
+    import: extensions
+    import: ghc-options
+    import: rts-options
+    build-depends:
+        base ^>=4.22.0.0,
+        cmdargs ^>=0.10.22,
+        directory ^>=1.3.10.0,
+        aoc26,
+    hs-source-dirs: app
+
+library
+    import: extensions
+    import: ghc-options
+    exposed-modules:
+        ArgParser
+        Util
+    build-depends:
+        base ^>=4.22.0.0,
+        cmdargs ^>=0.10.22,
+        directory ^>=1.3.10.0,
+    hs-source-dirs: lib
+
+executable day1
+    import: app
+    main-is: day1.hs

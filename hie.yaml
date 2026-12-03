@@ -1,0 +1,6 @@
+cradle:
+  cabal:
+    - path: "./haskell/lib"
+      component: "aoc26:lib:aoc26"
+    - path: "./haskell/app/day1.hs"
+      component: "aoc26:exe:day1"

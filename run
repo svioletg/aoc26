@@ -1,0 +1,30 @@
+#!/bin/bash
+
+set -e
+
+usage() {
+    cat << EOF
+usage: run <LANGUAGE> <DAY>
+
+Run the solution code for a given day with the given language.
+EOF
+    exit 2
+}
+
+TargetLang=$1
+shift || usage
+TargetDay=$1
+shift || usage
+
+case $TargetLang in
+    haskell)
+        cabal run "${TargetDay}" -- $@
+        ;;
+    python)
+        python/.venv/bin/python -m "aoc26.${TargetDay}" $@
+        ;;
+    *)
+        echo "unknown target language: ${TargetLang}"
+        exit 1
+        ;;
+esac

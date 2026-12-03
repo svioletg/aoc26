@@ -1,0 +1,19 @@
+[project]
+name = "aoc26"
+version = "0.1.0"
+description = "Violet's Advent of Code 2026 solutions."
+readme = "README.md"
+authors = [
+    { name = 'Seth "Violet" Gibbs', email = "16344364+svioletg@users.noreply.github.com" }
+]
+requires-python = ">=3.15"
+dependencies = [
+    "ipython>=9.19.1",
+]
+
+[project.scripts]
+aoc26 = "aoc26:main"
+
+[build-system]
+requires = ["uv_build>=0.13.6,<0.14.0"]
+build-backend = "uv_build"

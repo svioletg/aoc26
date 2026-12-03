@@ -1,0 +1,47 @@
+from argparse import ArgumentParser, Namespace
+from collections.abc import Callable, Iterable
+from pathlib import Path
+from typing import Protocol
+
+SRC_DIR: Path = Path(__file__).absolute().parent
+TOP_DIR: Path = SRC_DIR.parent.parent.parent
+INPUT_DIR: Path = TOP_DIR / '_inputs'
+SAMPLE_DIR: Path = TOP_DIR / 'samples'
+
+class MainFunc(Protocol):
+    def __call__(self, argv: Iterable[str] | None = None) -> int: ...
+
+def get_input(name: str) -> str:
+    fp: Path = (INPUT_DIR / name).with_suffix('.txt')
+
+    if not fp.is_file():
+        raise FileNotFoundError(fp)
+
+    return fp.read_text('utf-8')
+
+def parse_args(argv: Iterable[str] | None = None) -> Namespace:
+    parser = ArgumentParser()
+    parser.add_argument('-i', type=Path, dest='input_file', required=True,
+        help='Path to file containing the puzzle input.')
+    parser.add_argument('-2', action='store_true', dest='do_part2',
+        help='Solve for part 2 of this day.')
+
+    args = parser.parse_args(argv)
+
+    if not args.input_file.is_file():
+        raise FileNotFoundError(args.input_file)
+
+    return args
+
+def main_factory(p1_solver: Callable[[str], int], p2_solver: Callable[[str], int]) -> MainFunc:
+    def main(argv: Iterable[str] | None = None) -> int:
+        args = parse_args(argv)
+
+        puzzle_input = args.input_file.read_text('utf-8').strip()
+
+        answer: int = p2_solver(puzzle_input) if args.do_part2 else p1_solver(puzzle_input)
+        print(answer)
+
+        return 0
+
+    return main
