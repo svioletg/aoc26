@@ -34,7 +34,7 @@ solution programs should produce a single `stdout` line containing the answer,
 
 | Day # | Python | Rust | Haskell |
 | :-:   | :-:    | :-:  | :-:     |
-| 1     | ⭐⭐   |      | ⭐⭐    |
+| 1     | ⭐⭐   |      | ⭐      |
 | 2     | ⭐⭐   |      |         |
 | 3     | ⭐     |      |         |
 | 4     |        |      |         |
