@@ -1,0 +1,56 @@
+#!/bin/bash
+
+set -e
+
+usage() {
+    cat << EOF
+usage: mkday <LANGUAGE> <DAY>
+
+Make a new day module for the given language.
+EOF
+    exit 2
+}
+
+die() {
+    local Msg=$1
+    local Status=$2
+
+    echo "${Msg}" >&2
+
+    exit $Status
+}
+
+TargetLang=$1
+shift || usage
+TargetDay=$1
+shift || usage
+
+case $TargetLang in
+    haskell)
+        Dest="haskell/app/${TargetDay}.hs"
+        [[ -f $Dest ]] && die "error: file exists: ${Dest}" 1
+
+        echo "Adding \"${TargetDay}\" to cabal file..."
+        cat >> haskell/aoc26.cabal << EOF
+
+executable ${TargetDay}
+    import: app
+    main-is: ${TargetDay}.hs
+EOF
+
+        cp -v templates/haskell.hs "${Dest}"
+
+        (cd haskell && cabal build)
+
+        # TODO: update hie.yaml automatically, will need actual YAML parsing instead of cat-ing text
+        ;;
+
+    python)
+        python/.venv/bin/python -m "aoc26.${TargetDay}" $@
+        ;;
+
+    *)
+        echo "error: unknown target language: ${TargetLang}"
+        exit 1
+        ;;
+esac
