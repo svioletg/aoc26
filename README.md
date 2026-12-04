@@ -31,12 +31,13 @@ solution programs should produce a single `stdout` line containing the answer,
 ## Progress
 
 > ⭐ for part 1 completed, ⭐⭐ for part 2 completed
+> 🌟 is used instead of ⭐ for the first language in which that puzzle was completed
 
 | Day # | Python | Rust | Haskell |
 | :-:   | :-:    | :-:  | :-:     |
-| 1     | ⭐⭐   |      | ⭐⭐    |
-| 2     | ⭐⭐   |      |         |
-| 3     | ⭐     |      |         |
+| 1     | 🌟🌟   |      | ⭐⭐    |
+| 2     | 🌟🌟   |      |         |
+| 3     | 🌟     |      |         |
 | 4     |        |      |         |
 | 5     |        |      |         |
 | 6     |        |      |         |
