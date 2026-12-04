@@ -1,3 +1,5 @@
+import sys
+import time
 from argparse import ArgumentParser, Namespace
 from collections.abc import Callable, Iterable
 from pathlib import Path
@@ -39,8 +41,15 @@ def main_factory(p1_solver: Callable[[str], int], p2_solver: Callable[[str], int
 
         puzzle_input = args.input_file.read_text('utf-8').strip()
 
-        answer: int = p2_solver(puzzle_input) if args.do_part2 else p1_solver(puzzle_input)
+        solve = p2_solver if args.do_part2 else p1_solver
+
+        ta = time.perf_counter_ns()
+        answer: int = solve(puzzle_input)
+        tb = time.perf_counter_ns()
+
         print(answer)
+
+        print(f'info: took {(tb - ta) / 1e9:.6f}s ({tb - ta}ns)', file=sys.stderr)
 
         return 0
 
