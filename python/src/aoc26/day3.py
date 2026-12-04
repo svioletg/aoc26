@@ -6,12 +6,6 @@ from aoc26 import main_factory
 TREE = '#'
 GROUND = '.'
 
-def get_column[T](table: Sequence[Sequence[T]], col: int) -> list[T]:
-    """Returns a flat list of column values from ``table``."""
-    height: int = len(table)
-
-    return [table[row][col] for row in range(height - 1)]
-
 def try_2d_getitem[T](table: Sequence[Sequence[T]], ia: int, ib: int) -> T | None:
     try:
         return table[ia][ib]
