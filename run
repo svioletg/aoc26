@@ -24,7 +24,7 @@ case $TargetLang in
         python/.venv/bin/python -m "aoc26.${TargetDay}" $@
         ;;
     *)
-        echo "unknown target language: ${TargetLang}"
+        echo "error: unknown target language: ${TargetLang}"
         exit 1
         ;;
 esac
