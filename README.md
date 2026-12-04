@@ -34,7 +34,7 @@ whether the part 1 or part 2 solution will be run against said input.
 | :-:   | :-:    | :-:  | :-:     |
 | 1     | ⭐⭐   |      | ⭐⭐    |
 | 2     | ⭐⭐   |      |         |
-| 3     |        |      |         |
+| 3     | ⭐     |      |         |
 | 4     |        |      |         |
 | 5     |        |      |         |
 | 6     |        |      |         |
