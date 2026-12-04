@@ -24,7 +24,9 @@ Solutions can be run with the `run` bash script at the root of this repo, with
 the syntax `./run <LANGUAGE> <DAY>`, e.g. `./run python day1`. Arguments are
 the same for every solution CLI, that being `dayX <-i=INPUT_PATH> [-2/--part2]`,
 `-i` points to the puzzle input text file, and the `-2/--part2` flag determines
-whether the part 1 or part 2 solution will be run against said input.
+whether the part 1 or part 2 solution will be run against said input. All
+solution programs should produce a single `stdout` line containing the answer,
+`stderr` is used for all other logging or messages.
 
 ## Progress
 
