@@ -1,7 +1,7 @@
 module Main where
 
 import qualified Data.Ord
-import Data.List (nub, sortOn, sort)
+import Data.List (nub, sortOn)
 
 import Util (count, readInt)
 import ArgParser (main')
@@ -17,7 +17,7 @@ solve part2 puzzle =
     $ sort'
     $ counts
     $ map readInt (lines puzzle)
-    where sort' = if part2 then sort else sortOn (Data.Ord.Down . snd)
+    where sort' = if part2 then sortOn snd else sortOn (Data.Ord.Down . snd)
 
 main :: IO ()
 main = main' "day1" (solve False) (solve True)
