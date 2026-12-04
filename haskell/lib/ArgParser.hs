@@ -4,8 +4,11 @@ import Control.Monad (when, unless)
 import Data.Data (Data)
 import System.Directory (doesFileExist)
 import System.Exit (die)
-
 import System.Console.CmdArgs (explicit, name, (&=), program, cmdArgs)
+import GHC.Clock (getMonotonicTimeNSec)
+import GHC.IO (evaluate)
+import Text.Printf (hPrintf)
+import System.IO (readFile', stderr)
 
 data Opts = Opts {
     inputFile :: FilePath
@@ -33,7 +36,15 @@ main' progName p1Solver p2Solver = do
     let fp = ArgParser.inputFile args
     let doPart2 = ArgParser.part2 args
 
-    puzzle <- readFile fp
-    let answer = if doPart2 then p2Solver puzzle else p1Solver puzzle
+    puzzle <- readFile' fp
+    let solve = if doPart2 then p2Solver else p1Solver
+
+    ta <- getMonotonicTimeNSec
+    answer <- evaluate $ solve puzzle
+    tb <- getMonotonicTimeNSec
 
     print answer
+
+    let durationNs = fromIntegral $ tb - ta :: Integer
+    let duration = (fromIntegral durationNs :: Double) / 1e9
+    hPrintf stderr "info: took %.6fs (%dns)\n" duration durationNs
