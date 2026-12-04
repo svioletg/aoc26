@@ -1,0 +1,7 @@
+#!/bin/bash
+
+for i in {haskell,python}; do
+    echo "-- language: ${i}"
+    ./run "${i}" $@
+    echo
+done
