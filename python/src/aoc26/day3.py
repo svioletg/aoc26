@@ -33,7 +33,7 @@ def solve(puzzle_input: str) -> int:
         # Treat each tree as a possible top-left corner
         for (tl_x, tl_y) in row:
             # Check for possible top-right corners
-            for (tr_x, tr_y) in (xy for xy in row if xy[0] > tl_x):
+            for (tr_x, tr_y) in [xy for xy in row if xy[0] > tl_x]:
                 size: int = tr_x - tl_x
 
                 # Calculate where a bottom-right corner would exist, check if it's a tree
