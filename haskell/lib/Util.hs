@@ -1,16 +1,18 @@
 module Util where
 
 import Data.Char (isSpace)
-import Data.List (dropWhileEnd, nub)
+import Data.HashMap.Strict qualified as HM
+import Data.Hashable (Hashable)
+import Data.List (dropWhileEnd)
 import Text.Read (readMaybe)
 
 -- | Returns the number of occurrences of `x` in `xs`.
 count :: (Eq a) => [a] -> a -> Int
 count xs x = length . filter (x ==) $ xs
 
--- | Counts the occurrences of every item in `xs`, returning a list of `(count, item)`.
-counts :: (Eq a) => [a] -> [(a, Int)]
-counts xs = nub $ zip xs $ map (count xs) xs
+-- | Counts the occurrences of every item in `xs`, returning a `HashMap` of items to their counts.
+counts :: (Hashable a) => [a] -> HM.HashMap a Int
+counts = foldl' (\acc i -> HM.insertWith (+) i 1 acc) HM.empty
 
 -- | Returns a list of `(index, item)` for every item in a list.
 enumerate :: [a] -> [(Int, a)]
