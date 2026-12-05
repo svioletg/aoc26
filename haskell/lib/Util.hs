@@ -4,7 +4,7 @@ import Data.Char (isSpace)
 import Data.List (dropWhileEnd)
 import Text.Read (readMaybe)
 
--- | Count the number of occurrences of `x` in `xs`.
+-- | Returns the number of occurrences of `x` in `xs`.
 count :: (Eq a) => [a] -> a -> Int
 count xs x = length . filter (x ==) $ xs
 
