@@ -14,6 +14,10 @@ handling regex for example. If any solutions do use a third-party package or
 dependency, a comment will be present near the top of its file explaining which
 dependencies they are.
 
+(For my Haskell solutions, I'm considering anything that ships with GHC as
+standard library. "Hidden" packages that come with GHC and have to be declared
+in the cabal file are not considered external packages here.)
+
 Solutions are separated first by language folders which are set up as
 packages, however applicable for that language, then each day will have its
 own file/module (again, however that applies for the given language). Each
