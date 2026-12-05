@@ -4,3 +4,5 @@ cradle:
       component: "aoc26:lib:aoc26"
     - path: "./haskell/app/day1.hs"
       component: "aoc26:exe:day1"
+    - path: "./haskell/app/day2.hs"
+      component: "aoc26:exe:day2"
