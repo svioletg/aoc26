@@ -1,6 +1,15 @@
+{-
+    external dependencies used:
+    - hashable ^>=1.5.1.0*
+    - unordered-containers ^>=0.2.21.1
+
+    *(only from import, used in Util.counts)
+-}
+
 module Main where
 
 import ArgParser (main')
+import Data.HashMap.Strict qualified as HM
 import Data.List (sortOn)
 import Data.Ord qualified
 import Util (counts, readInt)
@@ -11,6 +20,7 @@ solve part2 puzzle =
     $ map fst
     $ take 3
     $ sort'
+    $ HM.toList
     $ counts
     $ map readInt (lines puzzle)
   where
