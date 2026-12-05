@@ -24,10 +24,10 @@ def solve(puzzle_input: str) -> int:
 
 def solve2(puzzle_input: str) -> int:
     plen: int = len(PATTERN)
-    counted: list[tuple[str, int]] = [(i, puzzle_input.count(i)) for i in puzzle_input]
 
-    # Use falsiness of 0 to wrap back around to the highest value for 'r'
-    return calc_dist([i[0] for i in sorted(counted, key=lambda i: PATTERN.index(i[0]) or plen, reverse=True)], PATTERN)
+    # Any 'r's need to go at the front, since we're doing a reverse sort use falsiness of 0 to give it the largest
+    # possible value to sort by
+    return calc_dist(sorted(puzzle_input, key=lambda i: PATTERN.index(i) or plen, reverse=True), PATTERN)
 
 main = main_factory(solve, solve2)
 
