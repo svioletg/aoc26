@@ -9,6 +9,7 @@ import GHC.Clock (getMonotonicTimeNSec)
 import GHC.IO (evaluate)
 import Text.Printf (hPrintf)
 import System.IO (readFile', stderr)
+import Util (strip)
 
 data Opts = Opts {
     inputFile :: FilePath
@@ -36,7 +37,7 @@ main' progName p1Solver p2Solver = do
     let fp = ArgParser.inputFile args
     let doPart2 = ArgParser.part2 args
 
-    puzzle <- readFile' fp
+    puzzle <- strip <$> readFile' fp
     let solve = if doPart2 then p2Solver else p1Solver
 
     ta <- getMonotonicTimeNSec
