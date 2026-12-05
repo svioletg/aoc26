@@ -1,12 +1,9 @@
 module Main where
 
 import ArgParser (main')
-import Data.List (nub, sortOn)
+import Data.List (sortOn)
 import Data.Ord qualified
-import Util (count, readInt)
-
-counts :: (Eq a) => [a] -> [(a, Int)]
-counts xs = nub $ zip xs $ map (count xs) xs
+import Util (counts, readInt)
 
 solve :: Bool -> String -> Int
 solve part2 puzzle =

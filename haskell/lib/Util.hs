@@ -1,12 +1,16 @@
 module Util where
 
 import Data.Char (isSpace)
-import Data.List (dropWhileEnd)
+import Data.List (dropWhileEnd, nub)
 import Text.Read (readMaybe)
 
 -- | Returns the number of occurrences of `x` in `xs`.
 count :: (Eq a) => [a] -> a -> Int
 count xs x = length . filter (x ==) $ xs
+
+-- | Counts the occurrences of every item in `xs`, returning a list of `(count, item)`.
+counts :: (Eq a) => [a] -> [(a, Int)]
+counts xs = nub $ zip xs $ map (count xs) xs
 
 -- | Returns a list of `(index, item)` for every item in a list.
 enumerate :: [a] -> [(Int, a)]
