@@ -1,5 +1,13 @@
+import math
 from collections.abc import Sequence
 
+
+def ndigits(n: int) -> int:
+    """Returns the number of digits in an integer."""
+    if (n == 0) or (abs(n) == 1):
+        return 1
+
+    return math.ceil(math.log10(abs(n)))
 
 def get_column[T](table: Sequence[Sequence[T]], col: int) -> list[T]:
     """Returns a flat list of column values from ``table``."""
