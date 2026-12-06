@@ -46,7 +46,8 @@ EOF
         ;;
 
     python)
-        python/.venv/bin/python -m "aoc26.${TargetDay}" $@
+        Dest="python/src/aoc26/${TargetDay}.py"
+        cp -v templates/python.py "${Dest}"
         ;;
 
     *)
