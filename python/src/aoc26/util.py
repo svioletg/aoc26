@@ -1,6 +1,9 @@
 import math
 from collections.abc import Sequence
 
+type Tuple2[T] = tuple[T, T]
+type Tuple3[T] = tuple[T, T, T]
+type Tuple4[T] = tuple[T, T, T, T]
 
 def ndigits(n: int) -> int:
     """Returns the number of digits in an integer."""
