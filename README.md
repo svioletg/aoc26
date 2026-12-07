@@ -40,7 +40,7 @@ solution programs should produce a single `stdout` line containing the answer,
 | Day # | Python | Rust | Haskell |
 | :-:   | :-:    | :-:  | :-:     |
 | 1     | 🌟🌟   |      | ⭐⭐    |
-| 2     | 🌟🌟   |      | ⭐      |
+| 2     | 🌟🌟   |      | ⭐⭐    |
 | 3     | 🌟     |      |         |
 | 4     |        |      |         |
 | 5     | 🌟     |      |         |
