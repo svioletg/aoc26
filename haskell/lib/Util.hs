@@ -1,5 +1,6 @@
 module Util where
 
+import Data.Bifunctor (Bifunctor (bimap))
 import Data.Char (isSpace)
 import Data.HashMap.Strict qualified as HM
 import Data.Hashable (Hashable)
@@ -21,6 +22,11 @@ enumerate = zip [0 ..]
 -- | Returns a list of `(item, index)` for every item in a list.
 enumerate' :: [a] -> [(a, Int)]
 enumerate' xs = zip xs [0 ..]
+
+-- | Transforms a list of pairs to a pair of lists such that `[(a, b)]` becomes `([a], [b])`.
+pivotPairs :: [(a, b)] -> ([a], [b])
+pivotPairs [] = ([], [])
+pivotPairs xs = bimap reverse reverse $ foldl' (\(l, r) (i, j) -> (i : l, j : r)) ([], []) xs
 
 -- | `Int`-typed version of `read`.
 readInt :: String -> Int
