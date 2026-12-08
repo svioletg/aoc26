@@ -15,7 +15,7 @@ instPattern = "roygbv"
 
 calcDist :: String -> String -> Int
 calcDist prog pat =
-  foldl step 0 (zip prog $ 'r' : prog)
+  foldl' step 0 (zip prog $ 'r' : prog)
   where
     step acc (i, pos) = acc + (iVal - pVal + (if iVal <= pVal then patLen else 0))
       where
