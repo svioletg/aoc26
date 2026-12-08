@@ -29,13 +29,13 @@ case $TargetLang in
         done
         ;;
     haskell)
-        cabal run "${TargetDay}" -- $@
+        cabal run --ghc-options='-O2' "${TargetDay}" -- $@
         ;;
     python)
         python/.venv/bin/python -m "aoc26.${TargetDay}" $@
         ;;
     rust)
-        cargo run -q --release --manifest-path rust/Cargo.toml --bin "${TargetDay}" -- $@
+        cargo run -q --release --manifest-path="rust/Cargo.toml" --bin "${TargetDay}" -- $@
         ;;
     *)
         echo "error: unknown target language: ${TargetLang}"
