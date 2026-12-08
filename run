@@ -22,7 +22,7 @@ case $TargetLang in
     all)
         set +e
 
-        for i in {haskell,python}; do
+        for i in {haskell,python,rust}; do
             echo "-- language: ${i}"
             ./run "${i}" "${TargetDay}" $@
             echo
@@ -33,6 +33,9 @@ case $TargetLang in
         ;;
     python)
         python/.venv/bin/python -m "aoc26.${TargetDay}" $@
+        ;;
+    rust)
+        cargo run -q --release --manifest-path rust/Cargo.toml --bin "${TargetDay}" -- $@
         ;;
     *)
         echo "error: unknown target language: ${TargetLang}"
