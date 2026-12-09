@@ -30,7 +30,7 @@ def parse_args(argv: Iterable[str] | None = None) -> Namespace:
 
     args = parser.parse_args(argv)
 
-    if not args.input_file.is_file():
+    if (not args.input_file.is_file()) and (args.input_file.name != '-'):
         raise FileNotFoundError(args.input_file)
 
     return args
@@ -39,7 +39,11 @@ def main_factory(p1_solver: Callable[[str], Any], p2_solver: Callable[[str], Any
     def main(argv: Iterable[str] | None = None) -> int:
         args = parse_args(argv)
 
-        puzzle_input = args.input_file.read_text('utf-8').strip()
+        if args.input_file.name == '-':
+            with sys.stdin as stream:
+                puzzle_input = stream.read().strip()
+        else:
+            puzzle_input = args.input_file.read_text('utf-8').strip()
 
         solve = p2_solver if args.do_part2 else p1_solver
 
