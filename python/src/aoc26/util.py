@@ -12,6 +12,13 @@ def ndigits(n: int) -> int:
 
     return math.ceil(math.log10(abs(n)))
 
+def expect[T](value: T | None) -> T:
+    """Raises :class:`ValueError` if ``value`` is ``None``, otherwise returns ``value``."""
+    if value is None:
+        raise ValueError(None)
+
+    return value
+
 def get_column[T](table: Sequence[Sequence[T]], col: int) -> list[T]:
     """Returns a flat list of column values from ``table``."""
     height: int = len(table)
