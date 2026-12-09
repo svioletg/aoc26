@@ -108,7 +108,6 @@ def run(instructions: Iterable[Callable[[int], int]], initial: int) -> int:
 def solve(puzzle: str) -> int:
     buttons: list[Instruction] = [Instruction.from_str(i) for i in re.findall(r'\[(.+?)\]', puzzle)]
     sequences: list[tuple[Instruction, ...]] = [p for n in range(1, 4) for p in product(buttons, repeat=n)]
-    print(f'info: {len(sequences)} sequences', file=sys.stderr)
     outcomes: set[int] = set()
 
     for seq in sequences:
