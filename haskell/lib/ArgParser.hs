@@ -7,7 +7,7 @@ import GHC.IO (evaluate)
 import System.Console.CmdArgs (cmdArgs, explicit, name, program, (&=))
 import System.Directory (doesFileExist)
 import System.Exit (die)
-import System.IO (readFile', stderr)
+import System.IO (getContents', readFile', stderr)
 import Text.Printf (hPrintf)
 import Util (strip)
 
@@ -29,10 +29,14 @@ validate :: Opts -> IO Opts
 validate opts = do
   when (null $ inputFile opts) $ die "error: -i/--input-file: value is required"
 
-  inputExists <- doesFileExist $ inputFile opts
+  inputExists <- doesFileExist' $ inputFile opts
   unless inputExists $ die $ "error: -i/--input-file: path does not exist: " ++ inputFile opts
 
   return opts
+  where
+    doesFileExist' fp
+      | fp == "-" = return True -- Allow "-" for stdin, handled in main'
+      | otherwise = doesFileExist fp
 
 main' :: (Show a) => String -> (String -> a) -> (String -> a) -> IO ()
 main' progName p1Solver p2Solver = do
@@ -40,7 +44,9 @@ main' progName p1Solver p2Solver = do
   let fp = ArgParser.inputFile args
   let doPart2 = ArgParser.part2 args
 
-  puzzle <- strip <$> readFile' fp
+  puzzle <- case fp of
+    "-" -> strip <$> getContents'
+    _ -> strip <$> readFile' fp
   let solve = if doPart2 then p2Solver else p1Solver
 
   ta <- getMonotonicTimeNSec
