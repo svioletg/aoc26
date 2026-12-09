@@ -47,7 +47,7 @@ a line showing how long it took to run the solution function in the format
 | 4     |        |      |         |
 | 5     | 🌟     |      |         |
 | 6     | 🌟     |      |         |
-| 7     |        |      |         |
+| 7     | 🌟     |      |         |
 | 8     |        |      |         |
 | 9     |        |      |         |
 | 10    |        |      |         |
