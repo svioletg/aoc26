@@ -34,7 +34,7 @@ validate opts = do
 
   return opts
 
-main' :: String -> (String -> Int) -> (String -> Int) -> IO ()
+main' :: (Show a) => String -> (String -> a) -> (String -> a) -> IO ()
 main' progName p1Solver p2Solver = do
   args <- cmdArgs (ArgParser.parser progName) >>= ArgParser.validate
   let fp = ArgParser.inputFile args

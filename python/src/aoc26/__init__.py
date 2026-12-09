@@ -3,7 +3,7 @@ import time
 from argparse import ArgumentParser, Namespace
 from collections.abc import Callable, Iterable
 from pathlib import Path
-from typing import Protocol
+from typing import Any, Protocol
 
 SRC_DIR: Path = Path(__file__).absolute().parent
 TOP_DIR: Path = SRC_DIR.parent.parent.parent
@@ -35,7 +35,7 @@ def parse_args(argv: Iterable[str] | None = None) -> Namespace:
 
     return args
 
-def main_factory(p1_solver: Callable[[str], int], p2_solver: Callable[[str], int]) -> MainFunc:
+def main_factory(p1_solver: Callable[[str], Any], p2_solver: Callable[[str], Any]) -> MainFunc:
     def main(argv: Iterable[str] | None = None) -> int:
         args = parse_args(argv)
 
