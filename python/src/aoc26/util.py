@@ -39,6 +39,50 @@ def str_at_xy(xy: tuple[int, int], s: str) -> str:
     return s[s.index('\n') * y + x + y]
 
 @overload
+def table_adjacent[T, U](table: Sequence[Sequence[T]], cell: tuple[int, int], default: U) \
+    -> Tuple4[T | U]: ...
+@overload
+def table_adjacent[T](table: Sequence[Sequence[T]], cell: tuple[int, int], default: None = None) \
+    -> Tuple4[T | None]: ...
+def table_adjacent[T, U](table: Sequence[Sequence[T]], cell: tuple[int, int], default: U | None = None) \
+    -> Tuple4[T | U | None]:
+    """Returns a tuple of the four cells adjacent to ``cell`` (as ROW, COLUMN or Y, X) in ``table``.
+
+    Returned in clockwise order starting the top, i.e. ``(top, right, bottom, left)``. ``default`` is used where the
+    table coordinate would be out of bounds.
+    """
+    r, c = cell
+
+    return (
+        table_get(table, (r - 1, c), default),
+        table_get(table, (r, c + 1), default),
+        table_get(table, (r + 1, c), default),
+        table_get(table, (r, c - 1), default),
+    )
+
+@overload
+def table_get[T, U](table: Sequence[Sequence[T]], cell: tuple[int, int], default: U) -> T | U: ...
+@overload
+def table_get[T](table: Sequence[Sequence[T]], cell: tuple[int, int], default: None = None) -> T | None: ...
+def table_get[T, U](table: Sequence[Sequence[T]], cell: tuple[int, int], default: U | None = None) -> T | U | None:
+    """Returns the value at ``table[row][column]`` where ``row, column = cell``, ``default`` if out of bounds.
+
+    This function assumes the table has its top-left corner at ``0, 0`` and will consider any negative value out of
+    bounds.
+    """
+    r, c = cell
+
+    if r < 0:
+        return default
+    if c < 0:
+        return default
+
+    try:
+        return table[r][c]
+    except IndexError:
+        return default
+
+@overload
 def try_getitem[K, V, D](
         obj: SupportsGetItem[K, V],
         key: K,
@@ -63,4 +107,3 @@ def try_getitem[K, V, D](
         return obj[key]
     except e:
         return default
-
