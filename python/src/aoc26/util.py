@@ -1,9 +1,13 @@
 import math
 from collections.abc import Sequence
+from typing import Protocol, overload
 
 type Tuple2[T] = tuple[T, T]
 type Tuple3[T] = tuple[T, T, T]
 type Tuple4[T] = tuple[T, T, T, T]
+
+class SupportsGetItem[K, V](Protocol):
+    def __getitem__(self, key: K, /) -> V: ...
 
 def ndigits(n: int) -> int:
     """Returns the number of digits in an integer."""
@@ -33,3 +37,30 @@ def str_at_xy(xy: tuple[int, int], s: str) -> str:
     x, y = xy
 
     return s[s.index('\n') * y + x + y]
+
+@overload
+def try_getitem[K, V, D](
+        obj: SupportsGetItem[K, V],
+        key: K,
+        default: D,
+        e: tuple[type[Exception], ...] | type[Exception] = (IndexError, KeyError),
+    ) -> V | D: ...
+@overload
+def try_getitem[K, V](
+        obj: SupportsGetItem[K, V],
+        key: K,
+        default: None = None,
+        e: tuple[type[Exception], ...] | type[Exception] = (IndexError, KeyError),
+    ) -> V | None: ...
+
+def try_getitem[K, V, D](
+        obj: SupportsGetItem[K, V],
+        key: K,
+        default: D | None = None,
+        e: tuple[type[Exception], ...] | type[Exception] = (IndexError, KeyError),
+    ) -> V | D | None:
+    try:
+        return obj[key]
+    except e:
+        return default
+
