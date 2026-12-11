@@ -1,5 +1,5 @@
 import math
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from typing import Protocol, overload
 
 type Tuple2[T] = tuple[T, T]
@@ -28,6 +28,12 @@ def get_column[T](table: Sequence[Sequence[T]], col: int) -> list[T]:
     height: int = len(table)
 
     return [table[row][col] for row in range(height - 1)]
+
+def make_table[T](rows: int, columns: int, fill: T | Callable[[], T]) -> list[list[T]]:
+    if isinstance(fill, Callable):
+        return [[fill() for _ in range(columns)] for _ in range(rows)]
+
+    return [[fill for _ in range(columns)] for _ in range(rows)]
 
 def str_at_xy(xy: tuple[int, int], s: str) -> str:
     """Returns the character at a given XY position in ``s`` as if it were a grid, ignoring newlines.
