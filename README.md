@@ -49,7 +49,7 @@ a line showing how long it took to run the solution function in the format
 | 6     | 🌟     |      |         |
 | 7     | 🌟     |      |         |
 | 8     |        |      |         |
-| 9     |        |      |         |
+| 9     | 🌟     |      |         |
 | 10    |        |      |         |
 | 11    |        |      |         |
 | 12    |        |      |         |
