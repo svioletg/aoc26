@@ -88,6 +88,15 @@ def table_get[T, U](table: Sequence[Sequence[T]], cell: tuple[int, int], default
     except IndexError:
         return default
 
+def map_table[T, U](fn: Callable[[T], U], table: Sequence[Sequence[T]]) -> list[list[U]]:
+    return [[fn(i) for i in row] for row in table]
+
+def show_table(table: Sequence[Sequence[object]]) -> str:
+    return '\n'.join(''.join(map(str, row)) for row in table)
+
+def str_to_table(s: str) -> list[list[str]]:
+    return [[*i] for i in s.splitlines()]
+
 @overload
 def try_getitem[K, V, D](
         obj: SupportsGetItem[K, V],
