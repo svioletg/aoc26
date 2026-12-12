@@ -50,6 +50,11 @@ EOF
         cp -v templates/python.py "${Dest}"
         ;;
 
+    rust)
+        Dest="rust/src/bin/${TargetDay}.rs"
+        cp -v templates/rust.rs "${Dest}"
+        ;;
+
     *)
         echo "error: unknown target language: ${TargetLang}"
         exit 1
