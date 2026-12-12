@@ -58,12 +58,16 @@ def table_adjacent[T, U](table: Sequence[Sequence[T]], cell: tuple[int, int], de
     table coordinate would be out of bounds.
     """
     r, c = cell
+    h, w = len(table), len(table[0])
+
+    if ((r < 0) and (c < 0)) or ((r > h) and (c > w)):
+        return (default, default, default, default)
 
     return (
-        table_get(table, (r - 1, c), default),
-        table_get(table, (r, c + 1), default),
-        table_get(table, (r + 1, c), default),
-        table_get(table, (r, c - 1), default),
+        table[r_][c] if (r_ := r - 1) >= 0 else default,
+        table[r][c_] if (c_ := c + 1) < len(table[0]) else default,
+        table[r_][c] if (r_ := r + 1) < len(table) else default,
+        table[r][c_] if (c_ := c - 1) >= 0 else default,
     )
 
 @overload
