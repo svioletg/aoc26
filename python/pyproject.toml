@@ -17,6 +17,7 @@ dev = [
     "ipython>=9.19.1",
     "notebook>=7.6.6",
     "objsize>=0.8.0",
+    "pytest>=9.2.0",
 ]
 
 [build-system]
