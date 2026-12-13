@@ -64,14 +64,18 @@ def table_adjacent[T, U](table: Sequence[Sequence[T]], cell: tuple[int, int], de
     r, c = cell
     h, w = len(table), len(table[0])
 
-    if ((r < 0) and (c < 0)) or ((r > h) and (c > w)):
+    # Check if in bounds
+    r_ok = 0 <= r < h
+    c_ok = 0 <= c < w
+
+    if (not r_ok) and (not c_ok):
         return (default, default, default, default)
 
     return (
-        table[r_][c] if (r_ := r - 1) >= 0 else default,
-        table[r][c_] if (c_ := c + 1) < len(table[0]) else default,
-        table[r_][c] if (r_ := r + 1) < len(table) else default,
-        table[r][c_] if (c_ := c - 1) >= 0 else default,
+        table[r_][c] if c_ok and ((r_ := r - 1) >= 0) else default,
+        table[r][c_] if r_ok and ((c_ := c + 1) < len(table[0])) else default,
+        table[r_][c] if c_ok and ((r_ := r + 1) < len(table)) else default,
+        table[r][c_] if r_ok and ((c_ := c - 1) >= 0) else default,
     )
 
 @overload
