@@ -1,4 +1,6 @@
-use std;
+pub mod util;
+
+use std::{self, fmt::Display};
 
 use clap::Parser;
 
@@ -11,8 +13,7 @@ struct Args {
     do_part2: bool,
 }
 
-pub fn main_runner(p1_solve: fn(&str) -> i64, p2_solve: fn(&str) -> i64) -> ()
-{
+pub fn main_runner<T: Display>(p1_solve: fn(&str) -> T, p2_solve: fn(&str) -> T) -> () {
     let args = Args::parse();
 
     let content: String = std::fs::read_to_string(&args.input_file).unwrap();
