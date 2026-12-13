@@ -29,11 +29,15 @@ def get_column[T](table: Sequence[Sequence[T]], col: int) -> list[T]:
 
     return [table[row][col] for row in range(height - 1)]
 
-def make_table[T](rows: int, columns: int, fill: T | Callable[[], T]) -> list[list[T]]:
-    if isinstance(fill, Callable):
-        return [[fill() for _ in range(columns)] for _ in range(rows)]
+def make_table[T](height: int, width: int, fill: T | Callable[[int, int], T]) -> list[list[T]]:
+    """Constructs a new 2D list of the given height and width, with each cell's value set to ``fill``.
 
-    return [[fill for _ in range(columns)] for _ in range(rows)]
+    ``fill`` may be callable, in which case it is called with the current cell's row and column index.
+    """
+    if isinstance(fill, Callable):
+        return [[fill(r, c) for c in range(width)] for r in range(height)]
+
+    return [[fill for _ in range(width)] for _ in range(height)]
 
 def str_at_xy(xy: tuple[int, int], s: str) -> str:
     """Returns the character at a given XY position in ``s`` as if it were a grid, ignoring newlines.
