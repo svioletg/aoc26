@@ -1,0 +1,47 @@
+#!/usr/bin/env python3
+
+"""Checks an Advent of Code day and part's answer against a local ``_answers.json`` file.
+
+This is mainly used when refactoring or improving already complete solutions, or when resolving in other languages, so
+their output can be tested to make sure the solution still works.
+"""
+import json
+import sys
+from argparse import ArgumentParser
+from pathlib import Path
+
+ANSWERS_PATH: Path = Path('_answers.json')
+
+def main() -> int:
+    parser = ArgumentParser(
+        description=f"Checks an Advent of Code day's answer against the one stored in {ANSWERS_PATH}.",
+    )
+    parser.add_argument('day', type=str,
+        help="The day's puzzle answer to check against.")
+    parser.add_argument('answer', type=str,
+        help='The answer to check.')
+    parser.add_argument('-2', '--part2', dest='do_part2', action='store_true',
+        help="Whether to use part 2's answer.")
+
+    args = parser.parse_args()
+
+    answers_json: dict[str, str] = json.loads(ANSWERS_PATH.read_text('utf-8'))
+
+    if (saved_answer := answers_json.get(key := f'{args.day}{'b' if args.do_part2 else 'a'}')) is None:
+        print(f"info: no key \"{key}\" in {ANSWERS_PATH}, can't verify", file=sys.stderr)
+
+        return 0
+
+    given_answer = args.answer.strip()
+
+    if given_answer == saved_answer:
+        print(f'info: {key}: answer is correct!')
+
+        return 0
+
+    print(f'warn: {key}: got answer {given_answer}; expected {saved_answer}')
+
+    return 1
+
+if __name__ == '__main__':
+    sys.exit(main())
