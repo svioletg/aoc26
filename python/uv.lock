@@ -21,7 +21,6 @@ source = { editable = "." }
 
 [package.optional-dependencies]
 dev = [
-    { name = "colorama" },
     { name = "ipython" },
     { name = "notebook" },
     { name = "objsize" },
@@ -30,7 +29,6 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "colorama", marker = "extra == 'dev'", specifier = ">=0.4.6" },
     { name = "ipython", marker = "extra == 'dev'", specifier = ">=9.19.1" },
     { name = "notebook", marker = "extra == 'dev'", specifier = ">=7.6.6" },
     { name = "objsize", marker = "extra == 'dev'", specifier = ">=0.8.0" },
