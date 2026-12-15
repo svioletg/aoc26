@@ -19,7 +19,7 @@ def get_input(name: str, *, sample: bool = False) -> str:
     if not fp.is_file():
         raise FileNotFoundError(fp)
 
-    return fp.read_text('utf-8')
+    return fp.read_text('utf-8').strip()
 
 def parse_args(argv: Iterable[str] | None = None) -> Namespace:
     parser = ArgumentParser()
