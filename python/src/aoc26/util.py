@@ -1,6 +1,8 @@
 import math
-from collections.abc import Callable, Sequence
-from typing import Protocol, overload
+import re
+from collections.abc import Callable, Generator, Sequence
+from functools import cache
+from typing import Any, Protocol, overload
 
 type Tuple2[T] = tuple[T, T]
 type Tuple3[T] = tuple[T, T, T]
@@ -28,6 +30,17 @@ def get_column[T](table: Sequence[Sequence[T]], col: int) -> list[T]:
     height: int = len(table)
 
     return [table[row][col] for row in range(height - 1)]
+
+def iter_table[T](table: Sequence[Sequence[T]]) -> Generator[tuple[T, int, int]]:
+    """Iterates over ``table`` and yields a tuple of the current item, its row index, and its column index.
+
+    .. note::
+        This function is measurably slower than using a plain nested for-loop with the equivalent code, and is
+        generally only preferred for shorthand in testing.
+    """
+    for r, row in enumerate(table):
+        for c, i in enumerate(row):
+            yield i, r ,c
 
 def make_table[T](height: int, width: int, fill: T | Callable[[int, int], T]) -> list[list[T]]:
     """Constructs a new 2D list of the given height and width, with each cell's value set to ``fill``.
