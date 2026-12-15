@@ -190,6 +190,17 @@ def table_adjacent[T, U](table: Sequence[Sequence[T]], cell: tuple[int, int], de
         table[r][c_] if r_ok and ((c_ := c - 1) >= 0) else default,
     )
 
+def table_adjacent_index(cell: tuple[int, int]) -> Tuple4[tuple[int, int]]:
+    """Returns orthogonally adjacent ``(row, column)`` tuples to ``cell``, ordered top, right, bottom, left."""
+    r, c = cell
+
+    return (
+        (r - 1, c),
+        (r, c + 1),
+        (r + 1, c),
+        (r, c - 1),
+    )
+
 @overload
 def table_get[T, U](table: Sequence[Sequence[T]], cell: tuple[int, int], default: U) -> T | U: ...
 @overload
