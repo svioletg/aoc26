@@ -20,6 +20,7 @@ ANSI_COLORS_3BIT: dict[str, int] = {
     'yellow': 33,
     'blue': 34,
     'magenta': 35,
+    'purple': 35,
     'cyan': 36,
     'white': 37,
 }
