@@ -11,6 +11,104 @@ type Tuple4[T] = tuple[T, T, T, T]
 class SupportsGetItem[K, V](Protocol):
     def __getitem__(self, key: K, /) -> V: ...
 
+C_RESET: str = '\033[0m'
+
+ANSI_COLORS_3BIT: dict[str, int] = {
+    'black': 30,
+    'red': 31,
+    'green': 32,
+    'yellow': 33,
+    'blue': 34,
+    'magenta': 35,
+    'cyan': 36,
+    'white': 37,
+}
+
+ANSI_STYLES: dict[str, int] = {
+    'reset': 0,
+    'bold': 1,
+    'dim': 2,
+    'italic': 3,
+    'invert': 7,
+    'strike': 9,
+}
+
+@cache
+def _parse_color_str(name: str, *, bg: bool = False) -> str:
+    *style, name = [i for i in name.split(' ') if i]
+
+    if bg and style:
+        raise ValueError(f'cannot specify a style for a background color: {style} {name}')
+
+    if name.startswith('#'):
+        if len(hexcode := name.removeprefix('#')) != 6:
+            raise ValueError(f"expected 6-character hexcode following '#': {name}")
+
+        rgb = int(hexcode, 16)
+        r, g, b = (
+            (rgb & 0xff0000) >> 16,
+            (rgb & 0xff00) >> 8,
+            rgb & 0xff,
+        )
+
+        return f'\033[{48 if bg else 38};2;{r};{g};{b}m'
+
+    style = ';'.join(str(ANSI_STYLES[i]) for i in style)
+
+    if style:
+        return f'\033[{style};{ANSI_COLORS_3BIT[name] + (10 if bg else 0)}m'
+
+    return f'\033[{ANSI_COLORS_3BIT[name] + (10 if bg else 0)}m'
+
+@cache
+def parse_color_str(name: str) -> str:
+    """Parses a color name into an ANSI escape sequence.
+
+    ``style`` may be any of:
+        - ``reset``
+        - ``bold``
+        - ``dim``
+        - ``italic``
+        - ``underline``
+        - ``invert``
+        - ``strike``
+
+    ``name`` may be any of...
+        - ``red``
+        - ``green``
+        - ``yellow``
+        - ``blue``
+        - ``purple``
+        - ``cyan``
+        - ``white``
+
+    ...or a specific hex code starting with ``#``.
+    """
+    fg, *bg = name.split(' on ', maxsplit=2)
+
+    if fg.startswith('on '):
+        bg = [fg.removeprefix('on ')]
+        fg = ''
+    else:
+        fg = _parse_color_str(fg)
+    bg = _parse_color_str(bg[0], bg=True) if bg else ''
+
+    return fg + bg
+
+def colored(name: str, s: str, *, match: str | None = None, reset: bool = True) -> str:
+    """Returns a string in the given color.
+
+    ``match`` may be specified to only color a specific part of ``s`` matching the given regex.
+
+    :param reset: Whether to include a "reset" escape sequence at the end of the string.
+    """
+    color_seq: str = parse_color_str(name)
+
+    if match is None:
+        return f'{color_seq}{s}{C_RESET if reset else ''}'
+
+    return re.sub(match, color_seq + r'\g<0>' + (C_RESET if reset else ''), s)
+
 def ndigits(n: int) -> int:
     """Returns the number of digits in an integer."""
     if (n == 0) or (abs(n) == 1):
