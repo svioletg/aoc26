@@ -214,8 +214,41 @@ def table_get[T, U](table: Sequence[Sequence[T]], cell: tuple[int, int], default
 def map_table[T, U](fn: Callable[[T], U], table: Sequence[Sequence[T]]) -> list[list[U]]:
     return [[fn(i) for i in row] for row in table]
 
-def show_table(table: Sequence[Sequence[object]]) -> str:
-    return '\n'.join(''.join(map(str, row)) for row in table)
+def _show_table_get_highlight(
+        i: Any,
+        r: int,
+        c: int,
+        hl_map: dict[tuple[int, int] | Callable[[Any, int, int], bool], str],
+        hl_predicates: list[tuple[Callable[[Any, int, int], bool], str]]
+    ) -> str:
+    hl: str | None
+
+    if not (hl := hl_map.get((r, c))):
+        for (fn, color) in hl_predicates:
+            if fn(i, r, c):
+                hl = color
+                break
+
+    return f'{colored(hl, i)}' if hl else str(i)
+
+def show_table[T](
+        table: Sequence[Sequence[T]],
+        highlight: dict[tuple[int, int] | Callable[[T, int, int], bool], str] | None = None,
+    ) -> str:
+    if not highlight:
+        return '\n'.join(''.join(map(str, row)) for row in table)
+
+    predicates: list[tuple[Callable[[T, int, int], bool], str]] = [
+        (k, v) for k, v in highlight.items() if isinstance(k, Callable)
+    ]
+
+    return '\n'.join(
+        ''.join([
+            _show_table_get_highlight(i, r, c, highlight, predicates)
+            for c, i in enumerate(row)
+        ])
+        for r, row in enumerate(table)
+    )
 
 def str_to_table(s: str) -> list[list[str]]:
     return [[*i] for i in s.splitlines()]
