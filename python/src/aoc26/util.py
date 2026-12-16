@@ -246,16 +246,30 @@ def _show_table_get_highlight(
 def show_table[T](
         table: Sequence[Sequence[T]],
         highlight: dict[tuple[int, int] | Callable[[T, int, int], bool], str] | None = None,
+        *,
+        hsep: str = '',
+        vsep: str = '',
     ) -> str:
+    if len(hsep) > 1:
+        raise ValueError(f"value of 'hsep' must be a single character or empty: {hsep}")
+
+    if len(vsep) > 1:
+        raise ValueError(f"value of 'vsep' must be a single character or empty: {vsep}")
+
     if not highlight:
-        return '\n'.join(''.join(map(str, row)) for row in table)
+        if vsep:
+            vbar: str = vsep * (len(table[0]) * (2 if hsep else 1) - 1)
+
+            return '\n'.join([*(hsep.join(map(str, row)), vbar) for row in table][:-1])
+
+        return '\n'.join(hsep.join(map(str, row)) for row in table)
 
     predicates: list[tuple[Callable[[T, int, int], bool], str]] = [
         (k, v) for k, v in highlight.items() if isinstance(k, Callable)
     ]
 
     return '\n'.join(
-        ''.join([
+        hsep.join([
             _show_table_get_highlight(i, r, c, highlight, predicates)
             for c, i in enumerate(row)
         ])
