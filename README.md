@@ -50,7 +50,7 @@ a line showing how long it took to run the solution function in the format
 | 7     | 🌟     |      |         |
 | 8     |        |      |         |
 | 9     | 🌟     | ⭐   |         |
-| 10    |        |      |         |
+| 10    | 🌟     |      |         |
 | 11    |        |      |         |
 | 12    |        |      |         |
 | 13    |        |      |         |
