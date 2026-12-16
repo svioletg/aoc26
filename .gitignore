@@ -1,7 +1,7 @@
 __pycache__/
 .venv/
-dist*/
 .ipynb_checkpoints/
+dist*/
 target/
 /_*
 *.ipynb
